@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_order_form_omie" model="ir.ui.view">
+    <field name="name">purchase.order.form.omie</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//button[@name='action_create_invoice']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+
+      <xpath expr="//header" position="inside">
+        <button name="action_send_to_omie"
+                type="object"
+                string="Enviar para Omie"
+                class="oe_highlight"
+                invisible="(state != 'purchase') or (omie_status == 'sent')"
+                help="Envia esta OC manualmente para o Omie após as verificações."/>
+      </xpath>
+
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Integração Omie" name="omie_tab">
+          <group>
+            <field name="omie_id" readonly="1"/>
+            <field name="omie_status" readonly="1"/>
+            <field name="omie_last_error" readonly="1"/>
+          </group>
+        </page>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>
